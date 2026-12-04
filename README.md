@@ -1,19 +1,19 @@
 # Tunuk Cross-Platform Live CI (`tunuk-cross-smoke`)
 
-Public pre-compiled cross-platform verification repository for **Tunuk v3.35.2** across all four native GitHub-hosted runner platforms:
+Public pre-compiled cross-platform verification repository for **Tunuk v3.35.3** across all four native GitHub-hosted runner platforms:
 
 - **Windows x64** (`windows-latest`):
-  - `win-x64/cross_probe_win.exe` — 16-arg ABI, structs, enums/match, fixed-point `dec`, contracts, unsafe arena, Ed25519 sign/verify/tamper, OS time, PQC CNG probe
+  - `win-x64/cross_probe_win.exe` — 16-arg ABI, structs, enums/match, fixed-point `dec`, contracts, unsafe arena, Ed25519 sign/verify/tamper, OS epoch time, PQC CNG probe
   - `win-x64/smoke_win.exe` — standalone float smoke executable
   - `win-x64/tunuk_win.dll` — PE32+ shared library (`scale`, `mix_sum4` verified via `ctypes.CDLL`)
 - **Linux x64** (`ubuntu-24.04` / OpenSSL 3.0.13):
-  - `linux-x64/cross_probe_x64` — ELF64 comprehensive runtime + OpenSSL 3.0.13 `pqc_mldsa65_supported()` check
+  - `linux-x64/cross_probe_x64` — ELF64 comprehensive runtime + OpenSSL 3.0.13 `pqc_mldsa65_supported()` check + `clock_gettime` epoch
   - `linux-x64/libtunuk_x64.so` — ELF64 shared library (`scale`, `mix_sum4`)
 - **Linux ARM64** (`ubuntu-24.04-arm`):
-  - `linux-arm64/cross_probe_arm64` — native AArch64 ELF64 comprehensive runtime probe
+  - `linux-arm64/cross_probe_arm64` — native AArch64 ELF64 comprehensive runtime + `clock_gettime` epoch probe
   - `linux-arm64/libtunuk_arm64.so` — AArch64 ELF64 shared library (`scale`, `mix_sum4`)
 - **macOS Apple Silicon** (`macos-latest`):
-  - `macos-arm64/cross_probe_macos` — signed ARM64 Mach-O comprehensive runtime probe (`codesign --verify`)
+  - `macos-arm64/cross_probe_macos` — signed ARM64 Mach-O comprehensive runtime + Darwin `gettimeofday` epoch probe (`codesign --verify`)
   - `macos-arm64/extern_mac_probe` — signed ARM64 Mach-O dynamic `extern "C"` call into `/usr/lib/libSystem.B.dylib!strlen`
   - `macos-arm64/libtunuk_macos.dylib` — signed ARM64 Mach-O `.dylib` (`scale`, `mix_sum4`)
 
