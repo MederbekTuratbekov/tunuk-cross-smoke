@@ -1,0 +1,42 @@
+name: Tunuk Cross-Platform Smoke CI
+on: [push, workflow_dispatch]
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Windows x64 executable smoke
+        run: .\win-x64\smoke_win.exe
+
+  linux-x64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Linux x64 ELF64 shared library smoke
+        run: |
+          uname -m
+          file ./linux-x64/libtunuk_x64.so
+          python3 test_shared.py ./linux-x64/libtunuk_x64.so
+
+  linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Linux ARM64 ELF64 shared library smoke
+        run: |
+          uname -m
+          file ./linux-arm64/libtunuk_arm64.so
+          python3 test_shared.py ./linux-arm64/libtunuk_arm64.so
+
+  macos-arm64:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run macOS Apple Silicon Mach-O dylib smoke
+        run: |
+          uname -m
+          file ./macos-arm64/libtunuk_macos.dylib
+          nm -gU ./macos-arm64/libtunuk_macos.dylib || true
+          codesign --verify --verbose=2 ./macos-arm64/libtunuk_macos.dylib
+          python3 test_shared.py ./macos-arm64/libtunuk_macos.dylib
