@@ -1,12 +1,20 @@
-# Tunuk Cross-Platform Smoke CI
+# Tunuk Cross-Platform Live CI (`tunuk-cross-smoke`)
 
-Public binary ABI and runtime smoke-test repository for the Tunuk compiler across:
+Public pre-compiled cross-platform verification repository for **Tunuk v3.35.2** across all four native GitHub-hosted runner platforms:
 
-- **Windows x64** (`windows-latest`) — `win-x64/smoke_win.exe` (`--target windows-x64`)
-- **Linux x64** (`ubuntu-24.04`) — `linux-x64/libtunuk_x64.so` (`--target linux-x64 --shared`)
-- **Linux ARM64** (`ubuntu-24.04-arm`) — `linux-arm64/libtunuk_arm64.so` (`--target arm64 --shared`)
-- **macOS Apple Silicon** (`macos-latest`) — `macos-arm64/libtunuk_macos.dylib` (`--target macos-arm64 --shared`)
+- **Windows x64** (`windows-latest`):
+  - `win-x64/cross_probe_win.exe` — 16-arg ABI, structs, enums/match, fixed-point `dec`, contracts, unsafe arena, Ed25519 sign/verify/tamper, OS time, PQC CNG probe
+  - `win-x64/smoke_win.exe` — standalone float smoke executable
+  - `win-x64/tunuk_win.dll` — PE32+ shared library (`scale`, `mix_sum4` verified via `ctypes.CDLL`)
+- **Linux x64** (`ubuntu-24.04` / OpenSSL 3.0.13):
+  - `linux-x64/cross_probe_x64` — ELF64 comprehensive runtime + OpenSSL 3.0.13 `pqc_mldsa65_supported()` check
+  - `linux-x64/libtunuk_x64.so` — ELF64 shared library (`scale`, `mix_sum4`)
+- **Linux ARM64** (`ubuntu-24.04-arm`):
+  - `linux-arm64/cross_probe_arm64` — native AArch64 ELF64 comprehensive runtime probe
+  - `linux-arm64/libtunuk_arm64.so` — AArch64 ELF64 shared library (`scale`, `mix_sum4`)
+- **macOS Apple Silicon** (`macos-latest`):
+  - `macos-arm64/cross_probe_macos` — signed ARM64 Mach-O comprehensive runtime probe (`codesign --verify`)
+  - `macos-arm64/extern_mac_probe` — signed ARM64 Mach-O dynamic `extern "C"` call into `/usr/lib/libSystem.B.dylib!strlen`
+  - `macos-arm64/libtunuk_macos.dylib` — signed ARM64 Mach-O `.dylib` (`scale`, `mix_sum4`)
 
-Each shared library exports the C ABI symbol `scale(double a, double b) -> double`, verified on live hardware runners via `ctypes.CDLL` in `test_shared.py` (`scale(2.5, 4.0) == 10.0`).
-
-This repository contains only minimal compiled smoke artifacts and CI harnesses—zero compiler, studio, standard library, or private module sources.
+Zero compiler, studio, standard library, test-suite, or signing-key sources are present in this repository.

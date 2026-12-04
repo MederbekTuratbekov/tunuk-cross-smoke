@@ -6,37 +6,50 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Windows x64 executable smoke
-        run: .\win-x64\smoke_win.exe
+      - name: Run Windows x64 runtime probes & DLL C ABI
+        run: |
+          .\win-x64\smoke_win.exe
+          .\win-x64\cross_probe_win.exe
+          python test_shared.py .\win-x64\tunuk_win.dll
 
   linux-x64:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Run Linux x64 ELF64 shared library smoke
+      - name: Run Linux x64 ELF64 probes & .so C ABI (OpenSSL 3.0)
         run: |
           uname -m
-          file ./linux-x64/libtunuk_x64.so
+          openssl version
+          file ./linux-x64/cross_probe_x64 ./linux-x64/libtunuk_x64.so
+          chmod +x ./linux-x64/cross_probe_x64
+          ./linux-x64/cross_probe_x64
           python3 test_shared.py ./linux-x64/libtunuk_x64.so
 
   linux-arm64:
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
-      - name: Run Linux ARM64 ELF64 shared library smoke
+      - name: Run Linux ARM64 ELF64 probes & .so C ABI
         run: |
           uname -m
-          file ./linux-arm64/libtunuk_arm64.so
+          openssl version
+          file ./linux-arm64/cross_probe_arm64 ./linux-arm64/libtunuk_arm64.so
+          chmod +x ./linux-arm64/cross_probe_arm64
+          ./linux-arm64/cross_probe_arm64
           python3 test_shared.py ./linux-arm64/libtunuk_arm64.so
 
   macos-arm64:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run macOS Apple Silicon Mach-O dylib smoke
+      - name: Run macOS Apple Silicon Mach-O probes, extern "C" & .dylib C ABI
         run: |
           uname -m
-          file ./macos-arm64/libtunuk_macos.dylib
-          nm -gU ./macos-arm64/libtunuk_macos.dylib || true
+          file ./macos-arm64/cross_probe_macos ./macos-arm64/extern_mac_probe ./macos-arm64/libtunuk_macos.dylib
+          chmod +x ./macos-arm64/cross_probe_macos ./macos-arm64/extern_mac_probe
+          codesign --verify --verbose=2 ./macos-arm64/cross_probe_macos
+          codesign --verify --verbose=2 ./macos-arm64/extern_mac_probe
           codesign --verify --verbose=2 ./macos-arm64/libtunuk_macos.dylib
+          ./macos-arm64/cross_probe_macos
+          ./macos-arm64/extern_mac_probe
           python3 test_shared.py ./macos-arm64/libtunuk_macos.dylib
