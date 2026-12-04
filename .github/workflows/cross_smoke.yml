@@ -50,6 +50,6 @@ jobs:
           codesign --verify --verbose=2 ./macos-arm64/cross_probe_macos
           codesign --verify --verbose=2 ./macos-arm64/extern_mac_probe
           codesign --verify --verbose=2 ./macos-arm64/libtunuk_macos.dylib
-          ./macos-arm64/cross_probe_macos
           ./macos-arm64/extern_mac_probe
+          ./macos-arm64/cross_probe_macos
           python3 test_shared.py ./macos-arm64/libtunuk_macos.dylib
