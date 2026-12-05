@@ -23,7 +23,13 @@ jobs:
           openssl version
           file ./linux-x64/cross_probe_x64 ./linux-x64/libtunuk_x64.so
           chmod +x ./linux-x64/cross_probe_x64
-          ./linux-x64/cross_probe_x64
+          if command -v Xvfb >/dev/null 2>&1; then
+            Xvfb :99 -screen 0 1280x720x24 >/dev/null 2>&1 &
+            sleep 1
+            DISPLAY=:99 ./linux-x64/cross_probe_x64
+          else
+            ./linux-x64/cross_probe_x64
+          fi
           python3 test_shared.py ./linux-x64/libtunuk_x64.so
 
   linux-arm64:
