@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Tunuk Cross-Platform Live CI (`tunuk-cross-smoke`)
 
-Public pre-compiled cross-platform verification repository for **Tunuk v3.38.1** across all four native GitHub-hosted runner platforms:
+Public pre-compiled cross-platform verification repository for **Tunuk v3.38.2** across all four native GitHub-hosted runner platforms:
 
 - **Windows x64** (`windows-latest`):
   - `win-x64/cross_probe_win.exe` — 16-arg ABI, structs, enums/match, fixed-point `dec`, contracts, unsafe arena, Ed25519 sign/verify/tamper, 2-bit MDR weights (`modules.ai.tensor_mdr`), DLPack tensor inspection (`std.dlpack`), OS epoch time (`std.sys_pal`), PQC CNG probe
