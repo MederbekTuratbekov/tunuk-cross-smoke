@@ -46,7 +46,7 @@ jobs:
           python3 test_shared.py ./linux-arm64/libtunuk_arm64.so
 
   macos-arm64:
-    runs-on: macos-14
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Run macOS Apple Silicon Mach-O probes, extern "C" & .dylib C ABI
