@@ -20,7 +20,7 @@ jobs:
       - name: Install Mesa Lavapipe Vulkan ICD (software Vulkan 1.3 driver)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends libvulkan1 mesa-vulkan-drivers
+          sudo apt-get install -y -qq --no-install-recommends libvulkan1 mesa-vulkan-drivers xvfb libx11-6
       - name: Run Linux x64 ELF64 probes & .so C ABI (OpenSSL 3.0 + Vulkan)
         run: |
           uname -m
@@ -43,7 +43,7 @@ jobs:
       - name: Install Mesa Lavapipe Vulkan ICD (ARM64 Vulkan driver)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends libvulkan1 mesa-vulkan-drivers
+          sudo apt-get install -y -qq --no-install-recommends libvulkan1 mesa-vulkan-drivers xvfb libx11-6
       - name: Run Linux ARM64 ELF64 probes & .so C ABI (Vulkan)
         run: |
           uname -m
@@ -54,7 +54,7 @@ jobs:
           python3 test_shared.py ./linux-arm64/libtunuk_arm64.so
 
   macos-arm64:
-    runs-on: macos-26
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v6
       - name: Run macOS Apple Silicon Mach-O probes, extern "C" & .dylib C ABI
